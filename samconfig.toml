@@ -1,0 +1,15 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "pdffullsearch-lambda-s3-stack"
+resolve_s3 = true
+s3_prefix = "pdffullsearch-lambda-s3-stack"
+profile = "default"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+disable_rollback = true
+parameter_overrides = "BucketName=\"pdffullsearchbucket-004\" LambdaFunctionName=\"pdffullsearch-s3-trigger\""
+image_repositories = []
+
+[default.global.parameters]
+region = "us-east-1"
