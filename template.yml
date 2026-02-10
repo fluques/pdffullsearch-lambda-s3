@@ -19,6 +19,10 @@ Parameters:
     MinLength: 1
     MaxLength: 64
 
+  ApiUrl:
+    Type: String
+    Description: 'The API endpoint URL for the function'
+
 Resources:
   # 2. The Lambda Execution Role (for permissions)
   MyS3TriggerFunctionRole:
@@ -60,6 +64,9 @@ Resources:
       Timeout: 60
       MemorySize: 256
       Role: !GetAtt MyS3TriggerFunctionRole.Arn
+      Environment:
+        Variables:
+          ENDPOINT_URL_ENV: !Ref ApiUrl
 
   # Lambda permission for S3 to invoke
   S3InvokeLambdaPermission:

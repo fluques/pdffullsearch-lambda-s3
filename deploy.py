@@ -122,6 +122,7 @@ def deploy_sam_template():
     s3_bucket = os.getenv('SAM_S3_BUCKET', '')
     bucket_name = os.getenv('BUCKET_NAME', '')
     lambda_function_name = os.getenv('LAMBDA_FUNCTION_NAME', '')
+    endpoint_url = os.getenv('ENDPOINT_URL', '')
     
     command = ['sam', 'deploy']
     
@@ -149,6 +150,8 @@ def deploy_sam_template():
         parameter_overrides_list.append(f"BucketName={bucket_name}")
     if lambda_function_name:
         parameter_overrides_list.append(f"LambdaFunctionName={lambda_function_name}")
+    if endpoint_url:
+        parameter_overrides_list.append(f"ApiUrl={endpoint_url}")
     
     # Add any additional parameter overrides from the PARAMETER_OVERRIDES variable
     custom_overrides = os.getenv('PARAMETER_OVERRIDES', '').strip()

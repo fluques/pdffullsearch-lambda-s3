@@ -8,7 +8,7 @@ profile = "default"
 confirm_changeset = true
 capabilities = "CAPABILITY_IAM"
 disable_rollback = true
-parameter_overrides = "BucketName=\"pdffullsearchbucket-004\" LambdaFunctionName=\"pdffullsearch-s3-trigger\""
+parameter_overrides = "BucketName=\"pdffullsearchbucket-001\" LambdaFunctionName=\"pdffullsearch-s3-trigger\" ApiUrl=\"https://14f8-189-173-104-67.ngrok-free.app/api/pdffile/s3_upload/\""
 image_repositories = []
 
 [default.global.parameters]

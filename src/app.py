@@ -2,13 +2,14 @@ import json
 import requests
 import logging
 from urllib.parse import urljoin
+import os
 
 # Configure logging
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 # Environment variables for remote server configuration
-REMOTE_SERVER_URL = "https://your-remote-server.com/api/upload"  # Update with your server URL
+REMOTE_SERVER_URL = os.environ.get('ENDPOINT_URL_ENV')
 
 
 def lambda_handler(event, context):
